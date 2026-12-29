@@ -15,7 +15,7 @@ export async function PATCH(
   if (!guard.ok) return guard.response;
 
   const { id } = await params;
-  if (id === guard.session.id) {
+  if (id === guard.user.id) {
     return NextResponse.json(
       { error: "You cannot change your own role." },
       { status: 400 }
@@ -44,7 +44,7 @@ export async function DELETE(
   if (!guard.ok) return guard.response;
 
   const { id } = await params;
-  if (id === guard.session.id) {
+  if (id === guard.user.id) {
     return NextResponse.json(
       { error: "You cannot delete your own account." },
       { status: 400 }
