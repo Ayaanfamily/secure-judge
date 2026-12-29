@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import { KeyRound, X } from "lucide-react";
+import { KeyRound, Trash2, X } from "lucide-react";
 import { formatDateTime } from "@/lib/contest-utils";
 
 export interface ManagedUser {
@@ -18,19 +18,49 @@ export function AdminUsersPanel({
   currentAdminId,
   onToggleRole,
   onFeedback,
+  onDeleted,
 }: {
   users: ManagedUser[];
   currentAdminId: string;
   onToggleRole: (u: ManagedUser) => Promise<void>;
   onFeedback: (kind: "ok" | "err", text: string) => void;
+  onDeleted?: () => Promise<void> | void;
 }) {
   const [resetUserId, setResetUserId] = useState<string | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const openReset = (userId: string) => {
     setResetUserId((prev) => (prev === userId ? null : userId));
     setNewPassword("");
+  };
+
+  const handleDeleteUser = async (user: ManagedUser) => {
+    if (!window.confirm(`Delete user "${user.username}" and all their submissions? This cannot be undone.`)) {
+      return;
+    }
+    setDeletingId(user.id);
+    try {
+      const res = await fetch(`/api/admin/users/${user.id}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        onFeedback("err", data.error || "Failed to delete user.");
+        return;
+      }
+      onFeedback("ok", `Deleted user ${user.username}.`);
+      if (onDeleted) {
+        await onDeleted();
+      } else {
+        window.location.reload();
+      }
+    } catch {
+      onFeedback("err", "Network error while deleting user.");
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   const handleResetSubmit = async (e: React.FormEvent, user: ManagedUser) => {
@@ -128,6 +158,17 @@ export function AdminUsersPanel({
                       >
                         Make {u.role === "ADMIN" ? "Contestant" : "Admin"}
                       </button>
+                      {u.role !== "ADMIN" && u.id !== currentAdminId && (
+                        <button
+                          type="button"
+                          disabled={deletingId === u.id}
+                          onClick={() => handleDeleteUser(u)}
+                          className="editorial-btn-danger px-2.5 py-1 text-[10px]"
+                        >
+                          <Trash2 className="w-3 h-3" strokeWidth={1.5} />
+                          {deletingId === u.id ? "Deleting..." : "Delete"}
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>

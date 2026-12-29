@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { visibleContestsWhere } from "@/lib/contest-access";
 import { formatDateTime } from "@/lib/contest-utils";
 import { CountdownBadge } from "@/components/CountdownBadge";
 
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function ContestsPage() {
   const session = await getSession();
   const contests = await prisma.contest.findMany({
-    where: session?.role === "ADMIN" ? undefined : { isPublic: true },
+    where: visibleContestsWhere(session?.id, session?.role),
     orderBy: { startTime: "desc" },
     include: {
       problems: {

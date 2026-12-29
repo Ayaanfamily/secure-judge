@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { RefreshCw, Trash2, Upload, Plus, ExternalLink } from "lucide-react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { AdminUsersPanel } from "@/components/AdminUsersPanel";
+import { ContestAssignmentsPanel } from "@/components/ContestAssignmentsPanel";
 import { formatDateTime, languageLabel } from "@/lib/contest-utils";
 import type { SubmissionStatus } from "@/lib/types";
 
@@ -106,6 +107,7 @@ function toDatetimeLocalValue(d: Date): string {
 
 export function AdminDashboard({ currentAdminId }: { currentAdminId: string }) {
   const [tab, setTab] = useState<Tab>("overview");
+  const [assignContestId, setAssignContestId] = useState<string | null>(null);
   const [stats, setStats] = useState<OverviewStats | null>(null);
   const [contests, setContests] = useState<AdminContest[]>([]);
   const [problems, setProblems] = useState<AdminProblem[]>([]);
@@ -636,6 +638,12 @@ export function AdminDashboard({ currentAdminId }: { currentAdminId: string }) {
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
+                      onClick={() => setAssignContestId((prev) => (prev === c.id ? null : c.id))}
+                      className="editorial-btn-secondary px-3 py-1.5 text-[11px]"
+                    >
+                      {assignContestId === c.id ? "Close Assign" : "Assign"}
+                    </button>
+                    <button
                       onClick={() => handleToggleContestVisibility(c)}
                       className="editorial-btn-secondary px-3 py-1.5 text-[11px]"
                     >
@@ -1058,6 +1066,7 @@ export function AdminDashboard({ currentAdminId }: { currentAdminId: string }) {
             currentAdminId={currentAdminId}
             onToggleRole={handleToggleRole}
             onFeedback={flash}
+            onDeleted={loadAll}
           />
         </div>
       )}

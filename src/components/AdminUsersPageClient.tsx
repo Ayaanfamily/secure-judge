@@ -322,6 +322,7 @@ export function AdminUsersPageClient({ currentAdminId }: { currentAdminId: strin
         currentAdminId={currentAdminId}
         onToggleRole={handleToggleRole}
         onFeedback={flash}
+        onDeleted={loadUsers}
       />
     </div>
   );

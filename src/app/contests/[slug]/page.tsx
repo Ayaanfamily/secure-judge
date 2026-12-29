@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { canAccessContest } from "@/lib/contest-access";
 import { formatDateTime } from "@/lib/contest-utils";
 import { computeUserProblemScore } from "@/lib/scoring";
 import { CountdownBadge } from "@/components/CountdownBadge";
@@ -39,7 +40,7 @@ export default async function ContestDetailPage({
     },
   });
 
-  if (!contest || (!contest.isPublic && session?.role !== "ADMIN")) {
+  if (!contest || !(await canAccessContest(contest.id, session?.id, session?.role))) {
     notFound();
   }
 
