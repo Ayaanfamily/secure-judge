@@ -38,7 +38,7 @@ export function NavbarClient({ user }: { user: SessionUser | null }) {
           >
             <span className="inline-block w-2.5 h-2.5 bg-ink group-hover:bg-accepted transition-colors" />
             <span className="font-serif text-[22px] leading-none tracking-[-0.01em] text-ink font-medium">
-              Secure Judge
+              Fudge
             </span>
           </Link>
 
@@ -100,12 +100,6 @@ export function NavbarClient({ user }: { user: SessionUser | null }) {
                 className="editorial-btn-secondary px-3 py-1.5 text-[11px]"
               >
                 Sign in
-              </Link>
-              <Link
-                href="/register"
-                className="editorial-btn px-3 py-1.5 text-[11px]"
-              >
-                Register
               </Link>
             </>
           )}

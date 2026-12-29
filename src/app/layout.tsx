@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Secure Judge",
+  title: "Fudge",
   description: "IOI-style algorithmic contest judge and archive.",
   robots: {
     index: false,
@@ -46,12 +46,6 @@ export default function RootLayout({
         <main className="flex-1 w-full max-w-[1280px] mx-auto px-5 md:px-8 py-8 md:py-10">
           {children}
         </main>
-        <footer className="border-t border-rule mt-16">
-          <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
-            <span>SECURE JUDGE &mdash; IOI-STYLE EVALUATION SYSTEM</span>
-            <span>JUDGE.JAINAYAAN.COM</span>
-          </div>
-        </footer>
       </body>
     </html>
   );

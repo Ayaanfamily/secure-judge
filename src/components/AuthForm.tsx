@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
@@ -142,22 +141,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           </button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-rule font-mono text-[11px] uppercase tracking-[0.08em] text-muted flex items-center justify-between">
-          {mode === "login" ? (
-            <>
-              <span>No account yet?</span>
-              <Link href="/register" className="text-ink underline underline-offset-4">
-                Register &rarr;
-              </Link>
-            </>
-          ) : (
-            <>
-              <span>Already registered?</span>
-              <Link href="/login" className="text-ink underline underline-offset-4">
-                Sign in &rarr;
-              </Link>
-            </>
-          )}
+        <div className="mt-6 pt-5 border-t border-rule font-mono text-[11px] uppercase tracking-[0.08em] text-muted text-center">
+          Accounts are created by an administrator.
         </div>
       </div>
     </div>
