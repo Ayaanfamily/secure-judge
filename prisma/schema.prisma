@@ -38,7 +38,8 @@ model User {
   passwordHash String
   role         Role         @default(CONTESTANT)
   createdAt    DateTime     @default(now())
-  submissions  Submission[]
+  submissions      Submission[]
+  assignedContests ContestAssignment[]
 
   @@index([role])
 }
@@ -54,6 +55,7 @@ model Contest {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   problems    Problem[]
+  assignments ContestAssignment[]
 
   @@index([startTime, endTime])
 }
@@ -129,4 +131,17 @@ model Submission {
   @@index([problemId, createdAt])
   @@index([userId, problemId])
   @@index([isPublic, createdAt])
+}
+
+model ContestAssignment {
+  id         String   @id @default(cuid())
+  contestId  String
+  contest    Contest  @relation(fields: [contestId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignedAt DateTime @default(now())
+
+  @@unique([contestId, userId])
+  @@index([userId])
+  @@index([contestId])
 }
