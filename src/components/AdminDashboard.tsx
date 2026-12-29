@@ -657,6 +657,10 @@ export function AdminDashboard({ currentAdminId }: { currentAdminId: string }) {
                       Delete
                     </button>
                   </div>
+                
+                  {assignContestId === c.id && (
+                    <ContestAssignmentsPanel contestId={c.id} contestTitle={c.title} onFeedback={flash} />
+                  )}
                 </div>
               ))
             )}
